@@ -5,9 +5,13 @@ The `mail_signup` shortcode renders website-scoped topic signup for
 signup locations use this shortcode. The separate `creator-experiments` form
 keeps its existing list and endpoint.
 
-The production flag is false until Mail Management's confirmation transport,
-site configuration and deployment are ready. Leave it false when building for
-production during the no-email implementation stage.
+The Hugo topic flag is enabled for the December 4, 2026 activation. Publish this
+configuration only after Mail Management confirms that its Mishochu signup,
+catalog and confirmation-delivery gates are ready. Marketing dispatch remains
+independently blocked by Mail Management until its worker checks are complete.
+To hide the new controls during a coordinated rollback, set
+`params.mailTopics.enabled=false`; review backend legacy-list compatibility
+before directing readers back to the old form endpoint.
 
 ## Form contract
 
@@ -34,9 +38,10 @@ cannot restore a revoked permission.
 
 ## Isolated browser verification
 
-Build once with the checked-in flag false and once with a temporary TOML
-overlay containing `[params.mailTopics]` and `enabled = true`. Put both output
-directories outside the checkout. Production builds use `hugo --minify`.
+Build the checked-in enabled configuration and use a temporary TOML overlay
+containing `[params.mailTopics]` and `enabled = false` for the disabled regression
+build. Put both output directories outside the checkout. Production builds use
+`hugo --minify`.
 
 ```powershell
 $env:PLAYWRIGHT_MODULE = 'C:/Users/misho/Source/nokware/analytics/node_modules/playwright'

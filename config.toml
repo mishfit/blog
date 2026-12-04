@@ -40,8 +40,8 @@ customSCSS = ["scss/mail-signup.scss"]
 # Custom JS
 customJS = ["js/form-observability.js"]
 [params.mailTopics]
-# Activate together with Mail Management's site signup route and reviewed mapping.
-enabled = false
+# Publish with Mail Management's website signup and confirmation gates ready.
+enabled = true
 action = "https://mail-mgmt.nokware.net/api/public/sites/mishochu/subscribe"
 
 [params.turnstile]
