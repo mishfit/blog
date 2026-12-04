@@ -39,6 +39,11 @@ customCSS = []
 customSCSS = ["scss/mail-signup.scss"]
 # Custom JS
 customJS = ["js/form-observability.js"]
+[params.mailTopics]
+# Activate together with Mail Management's site signup route and reviewed mapping.
+enabled = false
+action = "https://mail-mgmt.nokware.net/api/public/sites/mishochu/subscribe"
+
 [params.turnstile]
 # Public Cloudflare Turnstile site key for mishochu.com. The matching secret belongs in Mail-Mgmt as TURNSTILE_SECRET_KEY.
 siteKey = "0x4AAAAAAEIJfS5bdCpAHirV"

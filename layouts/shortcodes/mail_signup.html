@@ -4,30 +4,64 @@
 {{- $button := .Get "button" | default "Sign up" -}}
 {{- $note := .Get "note" | default "No spam. Unsubscribe any time." -}}
 {{- $action := .Get "action" | default "https://mail-mgmt.nokware.net/api/public/subscribe" -}}
+{{- $topicSignup := and (eq $list "mishochu-updates") .Site.Params.mailTopics.enabled -}}
+{{- $id := printf "%s-%d" ($list | urlize) .Ordinal -}}
 {{- $turnstileSiteKey := .Site.Params.turnstile.siteKey -}}
+{{- if $topicSignup -}}
+  {{- $action = .Site.Params.mailTopics.action | default "https://mail-mgmt.nokware.net/api/public/sites/mishochu/subscribe" -}}
+  {{- $button = "Send me a confirmation email" -}}
+  {{- $note = "Confirm your email before receiving any notes. Change your topics or unsubscribe from all Mishochu emails anytime." -}}
+{{- end -}}
 <form class="mail-signup" method="post" action="{{ $action }}" accept-charset="UTF-8">
   <fieldset>
     <legend>{{ $heading }}</legend>
+    {{ if $topicSignup }}
+    <input type="hidden" name="daily_limit" value="1">
+    {{ else }}
     <input type="hidden" name="list" value="{{ $list }}">
+    {{ end }}
     <input type="hidden" name="source" value="{{ $source }}">
     <input type="hidden" name="source_url" value="{{ .Page.Permalink }}">
     <input type="hidden" name="form_started_at" value="">
     <p class="mail-signup-row">
-      <label for="mail-email-{{ $list | urlize }}">Email</label>
-      <input id="mail-email-{{ $list | urlize }}" type="email" name="email" autocomplete="email" required>
+      <label for="mail-email-{{ $id }}">Email</label>
+      <input id="mail-email-{{ $id }}" type="email" name="email" autocomplete="email" maxlength="320" required>
     </p>
     <p class="mail-signup-row">
-      <label for="mail-name-{{ $list | urlize }}">Name <span>(optional)</span></label>
-      <input id="mail-name-{{ $list | urlize }}" type="text" name="name" autocomplete="name">
+      <label for="mail-name-{{ $id }}">Name <span>(optional)</span></label>
+      <input id="mail-name-{{ $id }}" type="text" name="name" autocomplete="name" maxlength="200">
     </p>
+    {{ if $topicSignup }}
+    <fieldset class="mail-signup-topics" aria-describedby="mail-topic-help-{{ $id }}">
+      <legend>What would you like to hear about? <span>(optional)</span></legend>
+      <p id="mail-topic-help-{{ $id }}">Choose any topics you like. Leave these blank or choose all my notes to receive all topics, including new ones.</p>
+      {{ range (slice (dict "slug" "skating" "label" "Skating and rollerblading") (dict "slug" "fitness" "label" "Lifting and fitness") (dict "slug" "programming" "label" "Programming and building software") (dict "slug" "content-creation" "label" "Creating content")) }}
+      <label class="mail-signup-choice" for="mail-topic-{{ .slug }}-{{ $id }}">
+        <input id="mail-topic-{{ .slug }}-{{ $id }}" type="checkbox" name="topics" value="{{ .slug }}">
+        <span>{{ .label }}</span>
+      </label>
+      {{ end }}
+      <label class="mail-signup-choice" for="mail-topic-all-{{ $id }}">
+        <input id="mail-topic-all-{{ $id }}" type="checkbox" name="topics" value="all">
+        <span>All my notes</span>
+      </label>
+    </fieldset>
+    <p class="mail-signup-row">At most one Mishochu marketing email a day. After confirming, you can choose to receive more than one relevant note a day in your preferences.</p>
+    <p class="mail-signup-consent">
+      <label for="mail-selection-{{ $id }}">
+        <input id="mail-selection-{{ $id }}" type="checkbox" name="auto_selection" value="yes">
+        <span>Help choose relevant notes within my topics using my email engagement. My topic choices still take priority. <a href="{{ "privacy/" | relURL }}">How this works</a>.</span>
+      </label>
+    </p>
+    {{ end }}
     <p class="mail-signup-hp" aria-hidden="true">
-      <label for="mail-company-{{ $list | urlize }}">Company</label>
-      <input id="mail-company-{{ $list | urlize }}" type="text" name="company" tabindex="-1" autocomplete="off">
+      <label for="mail-company-{{ $id }}">Company</label>
+      <input id="mail-company-{{ $id }}" type="text" name="company" tabindex="-1" autocomplete="off">
     </p>
     <p class="mail-signup-consent">
-      <label for="mail-consent-{{ $list | urlize }}">
-        <input id="mail-consent-{{ $list | urlize }}" type="checkbox" name="marketingConsent" value="yes" required>
-        <span>I understand I am subscribing to marketing emails from Mish Ochu, potentially daily, and I can unsubscribe any time.</span>
+      <label for="mail-consent-{{ $id }}">
+        <input id="mail-consent-{{ $id }}" type="checkbox" name="marketingConsent" value="yes" required>
+        <span>{{ if $topicSignup }}I agree to receive Mish Ochu's marketing emails about the topics above, up to once a day. I can unsubscribe from all Mishochu emails anytime.{{ else }}I understand I am subscribing to marketing emails from Mish Ochu, potentially daily, and I can unsubscribe any time.{{ end }}</span>
       </label>
     </p>
     {{ with $turnstileSiteKey }}

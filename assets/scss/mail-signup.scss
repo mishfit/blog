@@ -1,5 +1,6 @@
 .mail-signup {
   margin: 2.4rem 0;
+  text-align: left;
 }
 
 .mail-signup fieldset {
@@ -85,4 +86,39 @@
 .mail-signup-hp {
   left: -10000px;
   position: absolute;
+}
+
+.mail-signup .mail-signup-topics {
+  margin: 1.4rem 0;
+}
+
+.mail-signup-topics legend {
+  font-size: 1.6rem;
+}
+
+.mail-signup-topics legend span {
+  font-weight: 400;
+}
+
+.mail-signup label.mail-signup-choice {
+  align-items: flex-start;
+  display: flex;
+  font-weight: 400;
+  gap: 0.7rem;
+  line-height: 1.5;
+  padding: 0.4rem 0;
+}
+
+.mail-signup-choice input {
+  flex: 0 0 auto;
+  margin-top: 0.5rem;
+}
+
+.mail-signup label.mail-signup-choice span,
+.mail-signup .mail-signup-consent label span {
+  color: inherit;
+}
+
+.mail-signup small {
+  display: block;
 }
